@@ -1,0 +1,28 @@
+[Unit]
+Description=ToJpg — HEIC to JPG conversion service
+After=network.target
+
+[Service]
+Type=notify
+ExecStart=/opt/to-jpg-service/Roimarmier.ToJpg.Service
+WorkingDirectory=/opt/to-jpg-service
+Restart=on-failure
+RestartSec=10
+
+# Run at idle priority — non-intrusive
+Nice=19
+IOSchedulingClass=idle
+
+# Logging via journald (journalctl -u to-jpg)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=to-jpg
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=false
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target
