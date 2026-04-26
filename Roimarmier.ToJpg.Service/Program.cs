@@ -1,4 +1,5 @@
 using Roimarmier.ToJpg.Service;
+using Serilog;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -12,5 +13,20 @@ builder.Services
 
 builder.Services.AddHostedService<Worker>();
 
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+
+builder.Logging.ClearProviders();
+builder.Logging.AddSerilog(Log.Logger, dispose: true);
+
 var host = builder.Build();
-host.Run();
+
+try
+{
+    host.Run();
+}
+finally
+{
+    await Log.CloseAndFlushAsync();
+}
