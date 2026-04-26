@@ -21,7 +21,7 @@ if (Get-Service -Name $ServiceName -ErrorAction SilentlyContinue) {
 
 Write-Host "Registering Windows service..."
 New-Service -Name $ServiceName `
-            -DisplayName "ToJpg — HEIC to JPG" `
+            -DisplayName "ToJpg - HEIC to JPG" `
             -Description "Scans configured directories and converts HEIC files to JPG." `
             -BinaryPathName $ExePath `
             -StartupType Automatic
